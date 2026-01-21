@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>PL REFRIGERAÇÃO - Orçamento</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f8fb;
+      padding: 20px;
+      color: #333;
+    }
+
+    h1 {
+      color: #0b5ed7;
+      text-align: center;
+      margin-bottom: 5px;
+    }
+
+    p {
+      text-align: center;
+      margin-top: 0;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin-top: 20px;
+      color: #0b5ed7;
+      font-size: 18px;
+    }
+
+    h3 {
+      margin-top: 10px;
+      font-size: 15px;
+      color: #444;
+    }
+
+    label {
+      display: block;
+      margin: 6px 0;
+    }
+
+    textarea {
+      width: 100%;
+      height: 80px;
+    }
+
+    button {
+      margin-top: 25px;
+      width: 100%;
+      padding: 15px;
+      background: #25D366;
+      color: #fff;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    .box {
+      background: #fff;
+      padding: 15px;
+      border-radius: 6px;
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>PL REFRIGERAÇÃO ❄️🔧</h1>
+<p>Goiânia e região</p>
+
+<div class="box">
+  <h2>Serviços</h2>
+
+  <label>
+    <input type="checkbox" id="instalacao" value="Instalação de Ar-Condicionado">
+    Instalação de Ar-Condicionado
+  </label>
+
+  <label><input type="checkbox" value="Higienização"> Higienização</label>
+  <label><input type="checkbox" value="Reparo em Ar-Condicionado"> Reparo em Ar-Condicionado</label>
+  <label><input type="checkbox" value="Visita Técnica"> Visita Técnica</label>
+  <label><input type="checkbox" value="Desinstalação"> Desinstalação</label>
+  <label><input type="checkbox" value="Somente Orçamento"> Somente Orçamento</label>
+</div>
+
+<div class="box" id="detalhesInstalacao" style="display:none;">
+  <h2>Detalhes da Instalação</h2>
+
+  <h3>Tipo de aparelho</h3>
+  <label><input type="checkbox" value="Inverter"> Inverter</label>
+  <label><input type="checkbox" value="Convencional"> Convencional</label>
+
+  <h3>Marca</h3>
+  <label><input type="checkbox" value="LG"> LG</label>
+  <label><input type="checkbox" value="Samsung"> Samsung</label>
+  <label><input type="checkbox" value="Midea"> Midea</label>
+  <label><input type="checkbox" value="Springer"> Springer</label>
+  <label><input type="checkbox" value="TCL"> TCL</label>
+  <label><input type="checkbox" value="Philco"> Philco</label>
+  <label><input type="checkbox" value="Agratto"> Agratto</label>
+</div>
+
+<div class="box">
+  <h2>Combos</h2>
+  <label><input type="checkbox" value="Instalação com material incluso"> Instalação com material incluso</label>
+  <label><input type="checkbox" value="Instalação sem garantia"> Instalação sem garantia</label>
+  <label><input type="checkbox" value="Desinstalação + Instalação"> Desinstalação + Instalação</label>
+  <label><input type="checkbox" value="Desinstalação + Higienização + Instalação"> Desinstalação + Higienização + Instalação</label>
+  <label><input type="checkbox" value="Instalação de dois aparelhos"> Instalação de dois aparelhos</label>
+</div>
+
+<div class="box">
+  <h2>Local do serviço</h2>
+  <label><input type="checkbox" value="Casa"> Casa</label>
+  <label><input type="checkbox" value="Apartamento"> Apartamento</label>
+  <label><input type="checkbox" value="Sobrado"> Sobrado</label>
+</div>
+
+<div class="box">
+  <h2>Observações</h2>
+  <textarea id="obs" placeholder="Ex: apartamento 3º andar, urgência, etc."></textarea>
+</div>
+
+<button onclick="enviarWhatsApp()">Solicitar orçamento pelo WhatsApp</button>
+
+<script>
+const checkboxInstalacao = document.getElementById("instalacao");
+const detalhes = document.getElementById("detalhesInstalacao");
+
+checkboxInstalacao.addEventListener("change", function () {
+  detalhes.style.display = this.checked ? "block" : "none";
+});
+
+function enviarWhatsApp() {
+  let selecionados = [];
+
+  document.querySelectorAll('input[type=checkbox]:checked').forEach(el => {
+    selecionados.push(el.value);
+  });
+
+  let obs = document.getElementById("obs").value;
+
+  let mensagem = "Olá, gostaria de um orçamento.%0A%0A";
+  mensagem += "Serviços selecionados:%0A- " + selecionados.join("%0A- ");
+
+  if (obs) {
+    mensagem += "%0A%0AObservações:%0A" + obs;
+  }
+
+  let numero = "5562995271992";
+  let url = "https://wa.me/" + numero + "?text=" + mensagem;
+
+  window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
